@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mari</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+padding:40px;
+animation:fade 2s;
+}
+
+h1{
+font-size:42px;
+}
+
+.frase{
+font-size:20px;
+max-width:700px;
+margin:auto;
+line-height:1.6;
+}
+
+.galeria{
+margin-top:40px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.galeria img{
+width:260px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+transition:0.4s;
+animation:fade 2s;
+}
+
+.galeria img:hover{
+transform:scale(1.08);
+}
+
+.mensaje{
+margin-top:40px;
+font-size:22px;
+max-width:700px;
+margin:auto;
+}
+
+button{
+margin-top:30px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#e84393;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#extra{
+margin-top:20px;
+font-size:20px;
+min-height:40px;
+}
+
+footer{
+margin-top:60px;
+padding:20px;
+font-size:14px;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* corazones flotando */
+
+.corazon{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-110vh); opacity:0;}
+}
+
+/* pétalos */
+
+.petalo{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:caer 8s linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🌸 Para Mari 🌸</h1>
+
+<p class="frase">
+Mari, hoy celebramos el Día de la Mujer, pero también celebro lo increíble que eres.
+Tu sonrisa, tu forma de ser y la luz que tienes hacen que todo a tu alrededor sea más bonito.
+</p>
+
+</header>
+
+<section class="galeria">
+
+<img src="foto1.jpeg">
+<img src="foto2.jpeg">
+<img src= "foto3.jpeg">
+
+</section>
+
+<div class="mensaje">
+
+<p>
+Mari, eres una mujer muy especial, muy única con una esencia preciosa, tanto que al lugar que llegas deslumbras con tu gracia.
+</p>
+
+<p>
+Nunca olvides lo increíble que eres y lo mucho que iluminas la vida de quienes te rodean. 💗💗
+</p>
+
+</div>
+
+<button onclick="escribir()">Presiona aquí mi linda</button>
+
+<p id="extra"></p>
+
+<footer>
+Para mi linda, te quiero demasiadoooo 💗💗
+</footer>
+
+<script>
+
+/* mensaje que se escribe */
+
+const texto = "Mari, mi linda… gracias por existir y por hacer mi mundo más bonito con tu sonrisa. Feliz Día de la Mujer 💗💗";
+let i = 0;
+
+function escribir(){
+document.getElementById("extra").innerHTML="";
+i=0;
+maquina();
+}
+
+function maquina(){
+if(i < texto.length){
+document.getElementById("extra").innerHTML += texto.charAt(i);
+i++;
+setTimeout(maquina,40);
+}
+}
+
+/* corazones */
+
+setInterval(()=>{
+let corazon = document.createElement("div");
+corazon.className="corazon";
+corazon.innerHTML="💗";
+corazon.style.left=Math.random()*100+"vw";
+corazon.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(corazon);
+
+setTimeout(()=>{corazon.remove()},6000);
+
+},500);
+
+/* pétalos */
+
+setInterval(()=>{
+let petalo = document.createElement("div");
+petalo.className="petalo";
+petalo.innerHTML="🌸";
+petalo.style.left=Math.random()*100+"vw";
+petalo.style.fontSize=(15+Math.random()*15)+"px";
+document.body.appendChild(petalo);
+
+setTimeout(()=>{petalo.remove()},8000);
+
+},700);
+
+</script>
+
+</body>
+</html>
